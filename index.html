@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Petition officielle - BastoYT doit payer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #121316;
+      --panel: #1d2026;
+      --panel-2: #262a32;
+      --text: #f4f1ea;
+      --muted: #b8b0a4;
+      --line: #3a3f49;
+      --gold: #f0c45c;
+      --red: #e0574f;
+      --green: #6cc37c;
+      --blue: #66a7ff;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(240, 196, 92, .18), transparent 32rem),
+        radial-gradient(circle at 92% 12%, rgba(102, 167, 255, .13), transparent 28rem),
+        linear-gradient(135deg, #101114 0%, #181a20 55%, #101114 100%);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .seal {
+      display: inline-grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      border: 2px solid rgba(240, 196, 92, .65);
+      border-radius: 50%;
+      background: #17191e;
+      color: var(--gold);
+      font-weight: 900;
+      letter-spacing: .04em;
+      box-shadow: inset 0 0 0 5px rgba(240, 196, 92, .08);
+      flex: 0 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(29, 32, 38, .82);
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .manifesto,
+    .form-panel,
+    .signatures {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(29, 32, 38, .92);
+      box-shadow: var(--shadow);
+    }
+
+    .manifesto {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 52px);
+    }
+
+    .manifesto::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(240, 196, 92, .18), transparent 20%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, .025), rgba(255, 255, 255, .025) 1px, transparent 1px, transparent 12px);
+      opacity: .75;
+    }
+
+    .manifesto > * {
+      position: relative;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin: 0 0 18px;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 8vw, 88px);
+      line-height: .93;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 22px 0 0;
+      color: #ddd5c8;
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.55;
+    }
+
+    .demands {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .demand {
+      min-height: 112px;
+      padding: 16px;
+      border: 1px solid rgba(244, 241, 234, .13);
+      border-radius: 8px;
+      background: rgba(18, 19, 22, .58);
+    }
+
+    .demand b {
+      display: block;
+      color: var(--gold);
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .demand span {
+      color: var(--muted);
+      line-height: 1.35;
+      font-size: 14px;
+    }
+
+    .form-panel {
+      padding: 22px;
+      align-self: start;
+      position: sticky;
+      top: 18px;
+    }
+
+    .counter {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .counter strong {
+      display: block;
+      font-size: 46px;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .counter span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .goal {
+      margin: 0 0 18px;
+      padding: 14px;
+      border: 1px solid rgba(244, 241, 234, .11);
+      border-radius: 8px;
+      background: rgba(18, 19, 22, .45);
+    }
+
+    .goal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 9px;
+    }
+
+    .meter {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #111318;
+      border: 1px solid var(--line);
+    }
+
+    .meter span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--green));
+      transition: width .25s ease;
+    }
+
+    .stamp {
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      border: 3px solid var(--red);
+      border-radius: 50%;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.1;
+      text-align: center;
+      text-transform: uppercase;
+      transform: rotate(-10deg);
+    }
+
+    form {
+      display: grid;
+      gap: 13px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #13151a;
+      color: var(--text);
+      padding: 12px 13px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(240, 196, 92, .12);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    button {
+      min-height: 46px;
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
+      color: #15110a;
+      background: var(--gold);
+      font-weight: 900;
+    }
+
+    button:disabled,
+    input:disabled,
+    select:disabled,
+    textarea:disabled {
+      cursor: not-allowed;
+      opacity: .62;
+    }
+
+    button.secondary {
+      width: 46px;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    button.danger {
+      min-height: 34px;
+      width: max-content;
+      padding: 0 11px;
+      color: #fff7f6;
+      background: var(--red);
+      font-size: 12px;
+    }
+
+    .admin-panel {
+      display: none;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .admin-panel.show {
+      display: grid;
+    }
+
+    .admin-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .admin-status {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .fineprint {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      margin: 12px 0 0;
+    }
+
+    .fineprint button {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      min-height: 28px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .signatures {
+      margin-top: 22px;
+      padding: 22px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .total {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .signature {
+      display: grid;
+      grid-template-columns: minmax(120px, .55fr) minmax(120px, .45fr) minmax(180px, 1fr);
+      gap: 12px;
+      align-items: start;
+      padding: 13px;
+      border: 1px solid rgba(244, 241, 234, .11);
+      border-radius: 8px;
+      background: rgba(18, 19, 22, .48);
+    }
+
+    .signature strong {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    .signature small {
+      display: block;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .signature p {
+      margin: 0;
+      color: #ddd5c8;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .signature-actions {
+      display: none;
+      grid-column: 1 / -1;
+      justify-content: end;
+    }
+
+    body.admin-mode .signature-actions {
+      display: grid;
+    }
+
+    .empty {
+      padding: 20px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 120px);
+      padding: 12px 15px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #07140b;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+      transition: transform .25s ease;
+      z-index: 10;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+    }
+
+    .celebration {
+      position: fixed;
+      inset: 0;
+      display: none;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .celebration.show {
+      display: block;
+    }
+
+    .verdict {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(520px, calc(100% - 32px));
+      padding: 22px;
+      border: 3px solid var(--gold);
+      border-radius: 8px;
+      background: rgba(18, 19, 22, .94);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transform: translate(-50%, -50%) scale(.82) rotate(-2deg);
+      animation: verdictPop .75s cubic-bezier(.17, .84, .44, 1) forwards;
+    }
+
+    .verdict strong {
+      display: block;
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 8vw, 62px);
+      line-height: .9;
+    }
+
+    .verdict span {
+      display: block;
+      margin-top: 12px;
+      color: #ddd5c8;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .confetti {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 12px;
+      height: 20px;
+      border-radius: 2px;
+      background: var(--gold);
+      transform: translate(-50%, -50%);
+      animation: blast 1.7s cubic-bezier(.15, .65, .2, 1) forwards;
+    }
+
+    @keyframes verdictPop {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.5) rotate(-8deg);
+      }
+      65% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.08) rotate(2deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(-2deg);
+      }
+    }
+
+    @keyframes blast {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(0deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform:
+          translate(calc(-50% + var(--x)), calc(-50% + var(--y)))
+          rotate(var(--r))
+          scale(.8);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .form-panel {
+        position: static;
+      }
+
+      .demands {
+        grid-template-columns: 1fr;
+      }
+
+      .signature {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        width: min(100% - 22px, 1120px);
+        padding-top: 16px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .pill {
+        white-space: normal;
+      }
+
+      .manifesto,
+      .form-panel,
+      .signatures {
+        padding: 17px;
+      }
+
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      button.secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="seal">BT</div>
+        <div>
+          <strong>Comite presque officiel des admins</strong>
+          <span>Dossier public numero 404 - communaute BastoYT</span>
+        </div>
+      </div>
+      <div class="pill">Audience populaire ouverte aujourd'hui</div>
+    </header>
+
+    <section class="hero" aria-label="Petition">
+      <article class="manifesto">
+        <p class="kicker">Decision collective tres serieuse</p>
+        <h1>BastoYT doit nous payer.</h1>
+        <p class="lead">
+          Nous, admins, viewers et citoyens du chat, demandons une compensation
+          symbolique pour les heures de moderation, les messages ignores et les
+          services rendus a la grande nation du divertissement.
+        </p>
+
+        <div class="demands" aria-label="Revendications">
+          <div class="demand">
+            <b>01</b>
+            <span>Un salaire d'admin superieur a zero euro, meme si c'est en pieces jaunes.</span>
+          </div>
+          <div class="demand">
+            <b>02</b>
+            <span>Un live special "je paie mes dettes" avec discours d'excuses solennel.</span>
+          </div>
+          <div class="demand">
+            <b>03</b>
+            <span>Un remboursement collectif en kebabs, bonbons ou respect public.</span>
+          </div>
+        </div>
+      </article>
+
+      <aside class="form-panel" aria-label="Signer la petition">
+        <div class="counter">
+          <div>
+            <strong id="count">0</strong>
+            <span>signatures sur 4 contre l'impunite du youtubeur</span>
+          </div>
+          <div class="stamp">Dette<br>validee</div>
+        </div>
+
+        <div class="goal" aria-label="Objectif de signatures">
+          <div class="goal-row">
+            <span>Objectif populaire</span>
+            <strong id="goal-label">0 / 4</strong>
+          </div>
+          <div class="meter" aria-hidden="true"><span id="goal-meter"></span></div>
+        </div>
+
+        <form id="petition-form">
+          <label>
+            Pseudo
+            <input id="name" name="name" autocomplete="nickname" maxlength="28" placeholder="Ex: AdminEnColere" required>
+          </label>
+
+          <label>
+            Montant reclame
+            <input id="amount" name="amount" value="5€" readonly required>
+          </label>
+
+          <label>
+            Preuve de souffrance
+            <textarea id="reason" name="reason" maxlength="160" placeholder="Ex: J'ai dit bonjour en live et il a lu le message d'apres." required></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="submit">Signer la petition</button>
+            <button class="secondary" type="button" id="share" title="Copier le texte">↗</button>
+          </div>
+        </form>
+
+        <div class="admin-panel" id="admin-panel">
+          <div class="admin-row">
+            <input id="admin-code" type="password" autocomplete="off" placeholder="Code admin">
+            <button class="secondary" type="button" id="admin-login" title="Activer admin">OK</button>
+          </div>
+          <div class="admin-status" id="admin-status">Mode admin verrouille.</div>
+        </div>
+
+        <p class="fineprint">
+          Petition parodique, pression morale non contractuelle. Un seul vote est
+          accepte par navigateur pour garder le dossier presque credible.
+          <button class="secondary" type="button" id="admin-toggle" title="Acces admin">⚙</button>
+        </p>
+      </aside>
+    </section>
+
+    <section class="signatures" aria-label="Signatures recentes">
+      <div class="section-title">
+        <h2>Dernieres signatures</h2>
+        <span class="total" id="total-label">0 dossier depose</span>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+  </main>
+
+  <div class="celebration" id="celebration" aria-hidden="true">
+    <div class="verdict">
+      <strong>Objectif atteint</strong>
+      <span>BastoYT doit officiellement 5€</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Signature ajoutee</div>
+
+  <script>
+    const STORAGE_KEY = "bastoyt-petition-signatures-v2";
+    const VOTE_KEY = "bastoyt-petition-has-voted-v2";
+    const ADMIN_KEY = "bastoyt-petition-admin-v1";
+    const ADMIN_CODE = "basto-admin-5";
+    const GOAL = 4;
+
+    const form = document.querySelector("#petition-form");
+    const count = document.querySelector("#count");
+    const goalLabel = document.querySelector("#goal-label");
+    const goalMeter = document.querySelector("#goal-meter");
+    const totalLabel = document.querySelector("#total-label");
+    const list = document.querySelector("#list");
+    const toast = document.querySelector("#toast");
+    const share = document.querySelector("#share");
+    const adminPanel = document.querySelector("#admin-panel");
+    const adminToggle = document.querySelector("#admin-toggle");
+    const adminLogin = document.querySelector("#admin-login");
+    const adminCode = document.querySelector("#admin-code");
+    const adminStatus = document.querySelector("#admin-status");
+    const celebration = document.querySelector("#celebration");
+    let lastSignatureCount = loadSignatures().length;
+
+    function loadSignatures() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        return [];
+      }
+
+      try {
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveSignatures(signatures) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(signatures));
+    }
+
+    function clean(value) {
+      return value.trim().replace(/\s+/g, " ");
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function hasVoted() {
+      return localStorage.getItem(VOTE_KEY) === "true";
+    }
+
+    function isAdmin() {
+      return sessionStorage.getItem(ADMIN_KEY) === "true";
+    }
+
+    function setFormLocked(locked) {
+      const fields = form.querySelectorAll("input, select, textarea, button[type='submit']");
+      fields.forEach(field => {
+        field.disabled = locked;
+      });
+      form.querySelector("button[type='submit']").textContent = locked ? "Vote deja enregistre" : "Signer la petition";
+    }
+
+    function setAdminMode(active) {
+      document.body.classList.toggle("admin-mode", active);
+      adminStatus.textContent = active
+        ? "Mode admin actif : votes illimites et suppression autorisee."
+        : "Mode admin verrouille.";
+      setFormLocked(!active && hasVoted());
+    }
+
+    function launchCelebration() {
+      celebration.querySelectorAll(".confetti").forEach(piece => piece.remove());
+      celebration.classList.add("show");
+
+      const colors = ["#f0c45c", "#e0574f", "#6cc37c", "#66a7ff", "#f4f1ea"];
+      const pieces = 90;
+
+      for (let index = 0; index < pieces; index += 1) {
+        const piece = document.createElement("span");
+        const angle = (Math.PI * 2 * index) / pieces;
+        const distance = 170 + Math.random() * 520;
+        const drift = (Math.random() - .5) * 260;
+        const x = Math.cos(angle) * distance + drift;
+        const y = Math.sin(angle) * distance + (Math.random() - .5) * 220;
+        piece.className = "confetti";
+        piece.style.setProperty("--x", `${x}px`);
+        piece.style.setProperty("--y", `${y}px`);
+        piece.style.setProperty("--r", `${360 + Math.random() * 980}deg`);
+        piece.style.left = `${15 + Math.random() * 70}%`;
+        piece.style.top = `${20 + Math.random() * 55}%`;
+        piece.style.width = `${7 + Math.random() * 10}px`;
+        piece.style.height = `${10 + Math.random() * 18}px`;
+        piece.style.background = colors[index % colors.length];
+        piece.style.animationDelay = `${Math.random() * .16}s`;
+        celebration.appendChild(piece);
+      }
+
+      window.clearTimeout(launchCelebration.timer);
+      launchCelebration.timer = window.setTimeout(() => {
+        celebration.classList.remove("show");
+        celebration.querySelectorAll(".confetti").forEach(piece => piece.remove());
+      }, 3600);
+    }
+
+    function render() {
+      const signatures = loadSignatures();
+      const progress = Math.min((signatures.length / GOAL) * 100, 100);
+      if (lastSignatureCount < GOAL && signatures.length >= GOAL) {
+        launchCelebration();
+      }
+      lastSignatureCount = signatures.length;
+
+      count.textContent = signatures.length;
+      goalLabel.textContent = `${signatures.length} / ${GOAL}`;
+      goalMeter.style.width = `${progress}%`;
+      totalLabel.textContent = signatures.length >= GOAL
+        ? "Objectif atteint, dette moralement validee"
+        : `${GOAL - signatures.length} signature${GOAL - signatures.length > 1 ? "s" : ""} avant le verdict`;
+      setAdminMode(isAdmin());
+
+      if (signatures.length === 0) {
+        list.innerHTML = '<div class="empty">Aucune signature pour le moment. Basto respire encore beaucoup trop tranquillement.</div>';
+        return;
+      }
+
+      list.innerHTML = signatures
+        .slice()
+        .reverse()
+        .map((signature, index) => {
+          const originalIndex = signatures.length - 1 - index;
+          return `
+          <article class="signature">
+            <div>
+              <strong>${escapeHtml(signature.name)}</strong>
+              <small>signataire certifie a 12%</small>
+            </div>
+            <div>
+              <strong>${escapeHtml(signature.amount)}</strong>
+              <small>reclamation officielle</small>
+            </div>
+            <p>${escapeHtml(signature.reason)}</p>
+            <div class="signature-actions">
+              <button class="danger" type="button" data-delete-index="${originalIndex}">Supprimer</button>
+            </div>
+          </article>
+        `;
+        })
+        .join("");
+    }
+
+    function escapeHtml(value) {
+      return value
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!isAdmin() && hasVoted()) {
+        showToast("Tu as deja vote depuis ce navigateur");
+        return;
+      }
+
+      const formData = new FormData(form);
+      const signature = {
+        name: clean(formData.get("name")),
+        amount: formData.get("amount"),
+        reason: clean(formData.get("reason"))
+      };
+
+      if (!signature.name || !signature.reason) {
+        showToast("Il manque une preuve accablante");
+        return;
+      }
+
+      const signatures = loadSignatures();
+      signatures.push(signature);
+      saveSignatures(signatures);
+      if (!isAdmin()) {
+        localStorage.setItem(VOTE_KEY, "true");
+      }
+      form.reset();
+      render();
+      showToast("Signature ajoutee au dossier");
+    });
+
+    list.addEventListener("click", event => {
+      const deleteButton = event.target.closest("[data-delete-index]");
+      if (!deleteButton || !isAdmin()) {
+        return;
+      }
+
+      const index = Number(deleteButton.dataset.deleteIndex);
+      const signatures = loadSignatures();
+      if (!Number.isInteger(index) || index < 0 || index >= signatures.length) {
+        showToast("Signature introuvable");
+        return;
+      }
+
+      signatures.splice(index, 1);
+      saveSignatures(signatures);
+      render();
+      showToast("Signature supprimee");
+    });
+
+    adminToggle.addEventListener("click", () => {
+      adminPanel.classList.toggle("show");
+      if (adminPanel.classList.contains("show")) {
+        adminCode.focus();
+      }
+    });
+
+    adminLogin.addEventListener("click", () => {
+      if (adminCode.value === ADMIN_CODE) {
+        sessionStorage.setItem(ADMIN_KEY, "true");
+        adminCode.value = "";
+        adminPanel.classList.add("show");
+        render();
+        showToast("Mode admin active");
+        return;
+      }
+
+      showToast("Code admin incorrect");
+    });
+
+    adminCode.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        adminLogin.click();
+      }
+    });
+
+    share.addEventListener("click", async () => {
+      const text = "Je signe la petition: BastoYT doit payer ses admins et sa communaute. Dette validee.";
+
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Texte copie");
+      } catch {
+        showToast(text);
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
